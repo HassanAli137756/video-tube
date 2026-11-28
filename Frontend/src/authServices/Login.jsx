@@ -1,7 +1,10 @@
 import React from 'react'
 import LoginForm from '../forms/LoginForm';
+import { useNavigate } from 'react-router-dom';
 
 function Login() {
+
+  const navigate = useNavigate()
   return (
   <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-green-100 flex items-center justify-center px-4 py-10">
     <div
@@ -113,9 +116,9 @@ function Login() {
 
 
 
-          <div className="mt-4 text-right">
+          <div className="mt-4 text-center">
             <button className="text-sm font-medium text-green-700 hover:text-green-800">
-              Forgot Password?
+              With Demo Login, you can log in using a demo account to explore the website's features.
             </button>
           </div>
 
@@ -146,7 +149,9 @@ function Login() {
               Don't have an account?
             </p>
 
-            <button className="mt-2 font-semibold text-green-700 transition-colors hover:text-green-800">
+            <button
+            onClick={() => navigate("/register")}
+            className="mt-2 font-semibold text-green-700 transition-colors hover:text-green-800">
               Create Account
             </button>
           </div>
