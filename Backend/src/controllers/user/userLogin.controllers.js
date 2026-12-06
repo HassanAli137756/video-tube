@@ -96,8 +96,20 @@ const userLogin = asyncHandler( async (req, res) =>
 
     res
     .status(200)
-    .cookie("accessToken", accessToken, cookieSecurtiyOptions)
-    .cookie("refreshToken", refreshToken, cookieSecurtiyOptions)
+    .cookie(
+        "accessToken", 
+        accessToken, 
+        {
+            ...cookieSecurtiyOptions, 
+            maxAge: 15 * 60 * 1000
+        })
+    .cookie(
+        "refreshToken", 
+        refreshToken, 
+        {
+            ...cookieSecurtiyOptions, 
+            maxAge: 30 * 24 * 60 * 60 * 1000
+        })
     .json(
         new ApiResponse(200, "Successfully loggedIn User", {loggedInUser, refreshToken, accessToken})
     )
