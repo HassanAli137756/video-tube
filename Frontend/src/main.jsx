@@ -11,6 +11,7 @@ import {
 
 import { Provider } from 'react-redux'
 import { store } from './Redux/store'
+import { Analytics } from '@vercel/analytics/react'
 
 import './index.css'
 
@@ -182,6 +183,7 @@ createRoot(
     <Provider store={store}>
 
       <RouterProvider router={router} />
+      <Analytics />
 
     </Provider>
 
